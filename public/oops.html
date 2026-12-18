@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>MTN Mobile Money · Transaction Unsuccessful</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root { --mtn-royal:#2059B5; --mtn-deep:#073A87; --mtn-white:#FFFFFF; --mtn-green:#28A745; --mtn-yellow:#FFCC08; --mtn-text:#456BA8; --mtn-gray:#7C8798; --mtn-border:#E5E9F0; --mtn-soft:#F5F7FB; --mtn-page:#E7EEF7; --mtn-red:#C62828; --mtn-red-soft:#FEF3F3; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body { font-family:'Poppins',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--mtn-page); color:var(--mtn-text); -webkit-font-smoothing:antialiased; line-height:1.45; min-height:100vh; display:flex; justify-content:center; padding:0; }
+  .phone { width:100%; max-width:430px; min-height:100vh; background:var(--mtn-white); display:flex; flex-direction:column; position:relative; overflow:hidden; }
+  .top { position:relative; flex-shrink:0; background:linear-gradient(180deg,#8B0000 0%,var(--mtn-red) 100%); padding:18px 22px 30px; border-bottom-left-radius:44% 40px; border-bottom-right-radius:44% 40px; color:#fff; }
+  .top-row { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  .brand { display:inline-flex; align-items:baseline; gap:2px; font-weight:900; font-size:18px; letter-spacing:-0.4px; color:#fff; }
+  .brand .mtn { color:var(--mtn-yellow); }
+  .brand .mm { color:#FFFFFF; opacity:0.95; }
+  .page-title { margin-top:22px; font-size:19px; font-weight:800; color:#fff; letter-spacing:-0.3px; line-height:1.25; }
+  .page-sub { margin-top:6px; font-size:12.5px; color:rgba(255,255,255,0.82); line-height:1.5; max-width:320px; }
+  .body { flex:1; overflow-y:auto; -webkit-overflow-scrolling:touch; padding:28px 22px 24px; display:flex; flex-direction:column; align-items:center; text-align:center; }
+  .icon-wrap { position:relative; width:104px; height:104px; margin:4px auto 18px; }
+  .icon-ring { position:absolute; inset:0; border-radius:50%; background:var(--mtn-red-soft); border:3px solid #F2B8B8; display:flex; align-items:center; justify-content:center; animation:popIn .55s cubic-bezier(.34,1.56,.64,1) both; }
+  .icon-ring::after { content:''; position:absolute; inset:-8px; border-radius:50%; border:2px solid rgba(198,40,40,0.45); opacity:0; animation:pulseRing 2.2s ease-out .5s infinite; }
+  @keyframes popIn { 0% { transform:scale(.3); opacity:0; } 100% { transform:scale(1); opacity:1; } }
+  @keyframes pulseRing { 0% { transform:scale(1); opacity:.5; } 100% { transform:scale(1.4); opacity:0; } }
+  .icon-ring svg { width:50px; height:50px; stroke:var(--mtn-red); fill:none; stroke-width:3.4; stroke-linecap:round; stroke-linejoin:round; }
+  .status-block { margin-bottom:20px; max-width:340px; }
+  .status-title { font-size:20px; font-weight:800; letter-spacing:-0.4px; color:var(--mtn-text); line-height:1.25; margin-bottom:6px; }
+  .status-desc { font-size:13px; color:var(--mtn-gray); line-height:1.6; margin:0 auto; }
+  .status-desc strong { color:var(--mtn-text); font-weight:700; }
+  .reason-badge { display:inline-flex; align-items:center; gap:6px; background:var(--mtn-red-soft); color:var(--mtn-red); border:1px solid #F2B8B8; font-size:11px; font-weight:800; letter-spacing:0.5px; text-transform:uppercase; padding:5px 12px; border-radius:999px; margin-bottom:14px; }
+  .reason-badge::before { content:''; width:7px; height:7px; border-radius:50%; background:var(--mtn-red); }
+  .details-panel { width:100%; background:var(--mtn-soft); border-radius:14px; padding:4px 16px; text-align:left; margin-bottom:20px; }
+  .detail-row { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; padding:11px 0; border-bottom:1px solid #E9EDF4; }
+  .detail-row:last-child { border-bottom:none; }
+  .detail-row .k { font-size:11px; color:var(--mtn-gray); flex-shrink:0; font-weight:600; letter-spacing:0.3px; }
+  .detail-row .v { font-size:12px; font-weight:700; text-align:right; word-break:break-word; color:var(--mtn-text); }
+  .actions { display:grid; grid-template-columns:1fr; gap:10px; width:100%; margin-bottom:18px; }
+  .btn-retry { width:100%; height:54px; background:var(--mtn-green); color:#fff; font-family:inherit; font-size:15px; font-weight:900; letter-spacing:1.2px; text-transform:uppercase; border:none; border-radius:999px; cursor:pointer; box-shadow:0 10px 24px rgba(40,167,69,0.28); transition:filter .15s, transform .1s; display:inline-flex; align-items:center; justify-content:center; gap:8px; text-decoration:none; }
+  .btn-retry:hover { filter:brightness(1.06); }
+  .btn-retry:active { transform:scale(0.985); }
+  .btn-retry svg { width:17px; height:17px; stroke:currentColor; fill:none; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; }
+  .btn-home { width:100%; height:48px; background:#fff; color:var(--mtn-royal); font-family:inherit; font-size:13px; font-weight:700; border:1.5px solid #CBD5E1; border-radius:999px; cursor:pointer; transition:all .15s ease; display:inline-flex; align-items:center; justify-content:center; gap:8px; text-decoration:none; }
+  .btn-home:hover { border-color:var(--mtn-royal); background:#F0F5FC; }
+  .help-note { margin-top:6px; font-size:11.5px; color:var(--mtn-gray); line-height:1.6; text-align:center; }
+  .help-note strong { color:var(--mtn-text); font-weight:700; }
+  .mtn-footer { width:100%; margin-top:22px; background:var(--mtn-yellow); border-radius:12px; padding:14px 16px; display:flex; align-items:center; justify-content:space-between; gap:12px; text-align:left; }
+  .mtn-footer .foot-brand { display:inline-flex; align-items:baseline; gap:2px; font-weight:900; font-size:15px; letter-spacing:-0.4px; color:#000; }
+  .mtn-footer .foot-support { font-size:11px; color:#000; line-height:1.45; font-weight:600; text-align:right; }
+  .mtn-footer .foot-support strong { font-weight:800; }
+  .toast { position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(80px); background:#0A0F1F; color:#fff; padding:11px 18px; border-radius:9px; font-size:12.5px; font-weight:600; opacity:0; transition:all .3s ease; z-index:50; pointer-events:none; max-width:90%; text-align:center; }
+  .toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+  @media (max-width:380px){ .top{padding:16px 18px 26px} .body{padding:22px 18px 18px} .brand{font-size:16px} .page-title{font-size:17px} .icon-wrap{width:88px;height:88px} .icon-ring svg{width:42px;height:42px} .status-title{font-size:18px} .btn-retry{height:50px;font-size:14px} }
+  @media (max-height:680px){ .top{padding:14px 22px 22px} .icon-wrap{width:86px;height:86px;margin-bottom:14px} .icon-ring svg{width:42px;height:42px} .status-block{margin-bottom:14px} .details-panel{margin-bottom:14px} .btn-retry{height:48px} }
+  @media (min-width:640px){ body{padding:32px 0;align-items:center} .phone{min-height:calc(100vh - 64px);max-height:900px;border-radius:32px;box-shadow:0 40px 100px rgba(7,58,135,0.18);overflow:hidden} .top{border-top-left-radius:32px;border-top-right-radius:32px} }
+</style>
+</head>
+<body>
+
+<div class="phone">
+  <div class="top">
+    <div class="top-row"><div class="brand"><span class="mtn">MTN</span><span class="mm">&nbsp;Mobile Money</span></div></div>
+    <div class="page-title">Transaction unsuccessful</div>
+    <div class="page-sub">Your payment request could not be completed at this time.</div>
+  </div>
+
+  <div class="body">
+    <div class="icon-wrap"><div class="icon-ring"><svg viewBox="0 0 24 24"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></div></div>
+
+    <div class="reason-badge" id="reasonBadge">Session inactive</div>
+
+    <div class="status-block">
+      <div class="status-title" id="statusTitle">Transaction declined</div>
+      <div class="status-desc" id="statusDesc">This payment request is no longer active. Please ask the merchant to send you a new link, or contact MTN support for help.</div>
+    </div>
+
+    <div class="details-panel" id="detailsPanel"></div>
+
+    <div class="actions">
+      <a class="btn-retry" id="retryBtn" href="#">
+        <svg viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+        <span>Call MTN support</span>
+      </a>
+      <a class="btn-home" href="admin.html">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+        <span>New payment</span>
+      </a>
+    </div>
+
+    <div class="help-note">Need help? Call MTN support on <strong id="supportNum">—</strong><br>and quote your transaction ID.</div>
+
+    <div class="mtn-footer">
+      <div class="foot-brand"><span class="mtn">MTN</span><span class="mm">&nbsp;Mobile Money</span></div>
+      <div class="foot-support">We're here to help<br><strong id="supportFooter">MTN Support</strong></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const params = new URLSearchParams(location.search);
+const tx = { ref:params.get('tx')||'', am:params.get('am')||'', cur:params.get('cur')||'', rn:params.get('rn')||'', c:params.get('c')||'', pm:params.get('pm')||'', sn:params.get('sn')||'', mk:params.get('mk')||'', an:params.get('an')||'', dt:params.get('dt')||'', reason:(params.get('reason')||'inactive').toLowerCase() };
+const SUPPORT_NUMBERS = { 'Cameroon':'8787','Zambia':'111','Zambia (MTN)':'111','Uganda':'100','Uganda (MTN)':'100','Ghana':'100','Ghana (MTN)':'100','Benin':'111' };
+const CURRENCY_LOCALE = { XAF:'fr-CM', ZMW:'en-ZM', UGX:'en-UG', GHS:'en-GH', XOF:'fr-BJ', USD:'en-US' };
+function formatAmount(amount, currency){
+  const locale = CURRENCY_LOCALE[currency] || 'en-US';
+  const n = Number(amount);
+  if (!isFinite(n)) return '—';
+  try { const parts = new Intl.NumberFormat(locale,{minimumFractionDigits:0,maximumFractionDigits:2}).format(n);
+    const pretty = (currency==='XAF'||currency==='XOF'||currency==='UGX') ? parts.replace(/\u202F|\u00A0|,/g,' ') : parts;
+    return pretty + ' ' + currency;
+  } catch(e){ return n + ' ' + (currency||''); }
+}
+function formatDate(ts){ const d = ts ? new Date(ts) : new Date(); return d.toLocaleString(undefined,{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}); }
+function escapeHtml(str){ if (!str) return ''; return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;'); }
+
+const REASONS = {
+  inactive:{ badge:'Session inactive', title:'Transaction declined', desc:'This payment request is no longer active. Please ask the merchant to send you a new link, or contact MTN support for help.' },
+  expired:{ badge:'Session expired', title:'Transaction expired', desc:'The payment request timed out before it was approved. Please request a new link from the merchant to try again.' },
+  declined:{ badge:'Payment declined', title:'Transaction declined', desc:'Your payment was not approved. Please check the details and try again, or contact MTN support if the issue continues.' },
+  needs_full_sms:{ badge:'Verification incomplete', title:'Action required', desc:'For your security, the full Y\u2019ello SMS is required to complete this transfer. Please request a new link from the merchant and paste the entire message.' },
+  default:{ badge:'Transaction failed', title:'Transaction unsuccessful', desc:'Your payment request could not be completed at this time. Please request a new link from the merchant, or contact MTN support for help.' }
+};
+function applyReason(){ const r = REASONS[tx.reason] || REASONS.default; document.getElementById('reasonBadge').textContent = r.badge; document.getElementById('statusTitle').textContent = r.title; document.getElementById('statusDesc').textContent = r.desc; }
+function renderDetails(){
+  const rows = [
+    { k:'Transaction ID', v:tx.ref }, { k:'Amount', v: tx.am ? formatAmount(tx.am, tx.cur) : '' },
+    { k:'Recipient', v:tx.rn }, { k:'Country', v:tx.c }, { k:'Payment method', v:tx.pm },
+    { k:'Service', v:tx.sn }, { k:'Date', v: tx.dt ? formatDate(tx.dt) : formatDate() },
+    { k:'Status', v:'Unsuccessful' }
+  ];
+  let html = '';
+  rows.forEach(r=>{ if (!r.v && r.v !== 0) return; html += `<div class="detail-row"><span class="k">${escapeHtml(r.k)}</span><span class="v">${escapeHtml(r.v)}</span></div>`; });
+  document.getElementById('detailsPanel').innerHTML = html;
+}
+function setupSupport(){ const num = SUPPORT_NUMBERS[tx.c] || '—'; document.getElementById('supportNum').textContent = num; document.getElementById('supportFooter').textContent = num !== '—' ? 'Dial ' + num : 'MTN Support'; }
+function setupRetry(){ const btn = document.getElementById('retryBtn'); const telHref = SUPPORT_NUMBERS[tx.c] ? 'tel:' + SUPPORT_NUMBERS[tx.c] : null; if (telHref){ btn.href = telHref; btn.querySelector('span').textContent = 'Call MTN support'; } else { btn.href = 'admin.html'; btn.querySelector('span').textContent = 'Start a new payment'; } }
+
+document.addEventListener('DOMContentLoaded', ()=>{ applyReason(); renderDetails(); setupSupport(); setupRetry(); });
+</script>
+</body>
+</html>
