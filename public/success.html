@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>MTN Mobile Money · Payment Successful</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root { --mtn-royal:#2059B5; --mtn-deep:#073A87; --mtn-white:#FFFFFF; --mtn-green:#28A745; --mtn-green-dark:#1E7A3A; --mtn-yellow:#FFCC08; --mtn-text:#456BA8; --mtn-gray:#7C8798; --mtn-border:#E5E9F0; --mtn-soft:#F5F7FB; --mtn-page:#E7EEF7; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body { font-family:'Poppins',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--mtn-page); color:var(--mtn-text); -webkit-font-smoothing:antialiased; line-height:1.45; min-height:100vh; display:flex; justify-content:center; padding:0; }
+  .phone { width:100%; max-width:430px; min-height:100vh; background:var(--mtn-white); display:flex; flex-direction:column; position:relative; overflow:hidden; }
+  .hero { position:relative; flex-shrink:0; background:linear-gradient(180deg,var(--mtn-green-dark) 0%,var(--mtn-green) 100%); padding:34px 22px 44px; text-align:center; color:#fff; border-bottom-left-radius:44% 40px; border-bottom-right-radius:44% 40px; overflow:hidden; }
+  .hero::before { content:''; position:absolute; inset:0; background:radial-gradient(circle at 50% 0%, rgba(255,255,255,0.18) 0%, transparent 60%); pointer-events:none; }
+  .brand { display:inline-flex; align-items:baseline; gap:2px; font-weight:900; font-size:17px; letter-spacing:-0.4px; margin-bottom:26px; position:relative; z-index:1; }
+  .brand .mtn { color:var(--mtn-yellow); }
+  .brand .mm { color:#fff; opacity:0.95; }
+  .check-wrap { position:relative; width:96px; height:96px; margin:0 auto 20px; z-index:1; }
+  .check-ring { position:absolute; inset:0; border-radius:50%; background:rgba(255,255,255,0.16); border:3px solid rgba(255,255,255,0.65); display:flex; align-items:center; justify-content:center; animation:popIn .55s cubic-bezier(.34,1.56,.64,1) both; }
+  .check-ring::after { content:''; position:absolute; inset:-8px; border-radius:50%; border:2px solid rgba(255,255,255,0.55); opacity:0; animation:pulseRing 2.2s ease-out .5s infinite; }
+  @keyframes popIn { 0% { transform:scale(.3); opacity:0; } 100% { transform:scale(1); opacity:1; } }
+  @keyframes pulseRing { 0% { transform:scale(1); opacity:.55; } 100% { transform:scale(1.4); opacity:0; } }
+  .check-ring svg { width:48px; height:48px; stroke:#fff; fill:none; stroke-width:3.4; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:60; stroke-dashoffset:60; animation:drawCheck .55s ease-out .2s forwards; }
+  @keyframes drawCheck { to { stroke-dashoffset:0; } }
+  .hero h1 { font-size:22px; font-weight:800; letter-spacing:-0.3px; margin-bottom:6px; position:relative; z-index:1; }
+  .hero .sub { font-size:13px; color:rgba(255,255,255,0.85); line-height:1.55; max-width:300px; margin:0 auto; position:relative; z-index:1; }
+  .body { flex:1; overflow-y:auto; -webkit-overflow-scrolling:touch; padding:24px 22px 24px; display:flex; flex-direction:column; }
+  .amount-card { background:linear-gradient(135deg,#F5FBF6 0%,#EAF7EE 100%); border:2px solid #CDEBD6; border-radius:16px; padding:18px 20px; text-align:center; margin-bottom:20px; }
+  .amount-card .lbl { font-size:11px; font-weight:800; letter-spacing:0.9px; text-transform:uppercase; color:#1E7A3A; margin-bottom:6px; }
+  .amount-card .val { font-size:30px; font-weight:900; color:#0F5425; letter-spacing:-1px; line-height:1.1; }
+  .amount-card .recv { font-size:12.5px; color:#3E7A52; margin-top:8px; line-height:1.5; font-weight:600; }
+  .details-panel { width:100%; background:var(--mtn-soft); border-radius:14px; padding:4px 16px; text-align:left; margin-bottom:20px; }
+  .detail-row { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; padding:11px 0; border-bottom:1px solid #E9EDF4; }
+  .detail-row:last-child { border-bottom:none; }
+  .detail-row .k { font-size:11px; color:var(--mtn-gray); flex-shrink:0; font-weight:600; letter-spacing:0.3px; }
+  .detail-row .v { font-size:12px; font-weight:700; text-align:right; word-break:break-word; color:var(--mtn-text); }
+  .detail-row .v.status { color:#1E7A3A; background:#EAF7EE; padding:3px 10px; border-radius:999px; font-size:10.5px; font-weight:800; text-transform:uppercase; letter-spacing:0.4px; }
+  .actions { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:18px; }
+  .btn-action { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:12px 14px; font-size:12.5px; font-weight:700; border-radius:10px; cursor:pointer; font-family:inherit; transition:all .15s ease; text-decoration:none; }
+  .btn-outline { background:#fff; color:var(--mtn-royal); border:1.5px solid #CBD5E1; }
+  .btn-outline:hover { border-color:var(--mtn-royal); background:#F0F5FC; }
+  .btn-outline.copied { background:var(--mtn-green); border-color:var(--mtn-green); color:#fff; }
+  .btn-outline svg { width:15px; height:15px; stroke:currentColor; fill:none; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+  .btn-primary { width:100%; height:54px; background:linear-gradient(135deg,var(--mtn-royal) 0%,var(--mtn-deep) 100%); color:#fff; font-family:inherit; font-size:15px; font-weight:800; letter-spacing:0.6px; text-transform:uppercase; border:none; border-radius:999px; cursor:pointer; box-shadow:0 10px 24px rgba(32,89,181,0.30); transition:filter .15s, transform .1s; display:inline-flex; align-items:center; justify-content:center; gap:8px; text-decoration:none; }
+  .btn-primary:hover { filter:brightness(1.06); }
+  .btn-primary:active { transform:scale(0.985); }
+  .help-note { margin-top:18px; font-size:11.5px; color:var(--mtn-gray); line-height:1.6; text-align:center; }
+  .help-note strong { color:var(--mtn-text); font-weight:700; }
+  .mtn-footer { width:100%; margin-top:20px; background:var(--mtn-yellow); border-radius:12px; padding:14px 16px; display:flex; align-items:center; justify-content:space-between; gap:12px; text-align:left; }
+  .mtn-footer .foot-brand { display:inline-flex; align-items:baseline; gap:2px; font-weight:900; font-size:15px; letter-spacing:-0.4px; color:#000; }
+  .mtn-footer .foot-support { font-size:11px; color:#000; line-height:1.45; font-weight:600; text-align:right; }
+  .mtn-footer .foot-support strong { font-weight:800; }
+  .toast { position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(80px); background:#0A0F1F; color:#fff; padding:11px 18px; border-radius:9px; font-size:12.5px; font-weight:600; opacity:0; transition:all .3s ease; z-index:50; pointer-events:none; max-width:90%; text-align:center; }
+  .toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+  @media (max-width:380px){ .hero{padding:26px 18px 36px} .body{padding:20px 18px 18px} .brand{font-size:15px;margin-bottom:20px} .check-wrap{width:82px;height:82px} .check-ring svg{width:40px;height:40px} .hero h1{font-size:19px} .amount-card .val{font-size:25px} .btn-primary{height:50px;font-size:14px} }
+  @media (max-height:680px){ .hero{padding:24px 22px 32px} .brand{margin-bottom:18px} .check-wrap{width:78px;height:78px;margin-bottom:16px} .check-ring svg{width:38px;height:38px} .amount-card{padding:14px 18px;margin-bottom:16px} .amount-card .val{font-size:25px} .details-panel{margin-bottom:16px} .btn-primary{height:48px} }
+  @media (min-width:640px){ body{padding:32px 0;align-items:center} .phone{min-height:calc(100vh - 64px);max-height:900px;border-radius:32px;box-shadow:0 40px 100px rgba(7,58,135,0.18);overflow:hidden} .hero{border-top-left-radius:32px;border-top-right-radius:32px} }
+</style>
+</head>
+<body>
+
+<div class="phone">
+  <div class="hero">
+    <div class="brand"><span class="mtn">MTN</span><span class="mm">&nbsp;Mobile Money</span></div>
+    <div class="check-wrap"><div class="check-ring"><svg viewBox="0 0 24 24"><polyline points="5 12 10 17 19 7"/></svg></div></div>
+    <h1>Payment successful</h1>
+    <div class="sub">Your transfer has been approved and the funds have been credited.</div>
+  </div>
+
+  <div class="body">
+    <div class="amount-card">
+      <div class="lbl">Amount credited</div>
+      <div class="val" id="amountVal">—</div>
+      <div class="recv" id="recipientLine">—</div>
+    </div>
+
+    <div class="details-panel" id="detailsPanel"></div>
+
+    <div class="actions">
+      <button class="btn-action btn-outline" id="copyBtn" onclick="copyReceipt()">
+        <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        <span id="copyLbl">Copy receipt</span>
+      </button>
+      <button class="btn-action btn-outline" onclick="window.print()">
+        <svg viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        <span>Print</span>
+      </button>
+    </div>
+
+    <a class="btn-primary" href="admin.html">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+      <span>New payment</span>
+    </a>
+
+    <div class="help-note">Need help with this transaction?<br>Call MTN support on <strong id="supportNum">—</strong></div>
+
+    <div class="mtn-footer">
+      <div class="foot-brand"><span class="mtn">MTN</span><span class="mm">&nbsp;Mobile Money</span></div>
+      <div class="foot-support">Thank you for using<br><strong>MTN Mobile Money</strong></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const params = new URLSearchParams(location.search);
+const tx = { ref:params.get('tx')||'', am:params.get('am')||'', cur:params.get('cur')||'', rn:params.get('rn')||'', c:params.get('c')||'', pm:params.get('pm')||'', sn:params.get('sn')||'', mk:params.get('mk')||'', an:params.get('an')||'', dt:params.get('dt')||'' };
+const SUPPORT_NUMBERS = { 'Cameroon':'8787','Zambia':'111','Zambia (MTN)':'111','Uganda':'100','Uganda (MTN)':'100','Ghana':'100','Ghana (MTN)':'100','Benin':'111' };
+const CURRENCY_LOCALE = { XAF:'fr-CM', ZMW:'en-ZM', UGX:'en-UG', GHS:'en-GH', XOF:'fr-BJ', USD:'en-US' };
+function formatAmount(amount, currency){
+  const locale = CURRENCY_LOCALE[currency] || 'en-US';
+  const n = Number(amount);
+  if (!isFinite(n)) return '—';
+  try { const parts = new Intl.NumberFormat(locale,{minimumFractionDigits:0,maximumFractionDigits:2}).format(n);
+    const pretty = (currency==='XAF'||currency==='XOF'||currency==='UGX') ? parts.replace(/\u202F|\u00A0|,/g,' ') : parts;
+    return pretty + ' ' + currency;
+  } catch(e){ return n + ' ' + (currency||''); }
+}
+function formatDate(ts){ const d = ts ? new Date(ts) : new Date(); return d.toLocaleString(undefined,{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}); }
+function showToast(msg){ const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._timer); t._timer = setTimeout(()=>t.classList.remove('show'), 2400); }
+function escapeHtml(str){ if (!str) return ''; return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;'); }
+function renderDetails(){
+  const rows = [
+    { k:'Transaction ID', v:tx.ref }, { k:'Recipient', v:tx.rn }, { k:'Account number', v:tx.an },
+    { k:'Country', v:tx.c }, { k:'Payment method', v:tx.pm }, { k:'Service', v:tx.sn },
+    { k:'Marketed by', v:tx.mk }, { k:'Date', v: tx.dt ? formatDate(tx.dt) : formatDate() },
+    { k:'Status', v:'Completed', status:true }
+  ];
+  let html = '';
+  rows.forEach(r=>{ if (!r.v && r.v !== 0) return; const cls = r.status ? 'v status' : 'v'; html += `<div class="detail-row"><span class="k">${escapeHtml(r.k)}</span><span class="${cls}">${escapeHtml(r.v)}</span></div>`; });
+  document.getElementById('detailsPanel').innerHTML = html;
+}
+function copyReceipt(){
+  const lines = [ 'MTN Mobile Money — Payment Receipt', '----------------------------------', 'Status: Completed', 'Amount: ' + (tx.am ? formatAmount(tx.am, tx.cur) : '—'), 'Recipient: ' + (tx.rn||''), 'Account number: ' + (tx.an||''), 'Country: ' + (tx.c||''), 'Transaction ID: ' + (tx.ref||''), 'Payment method: ' + (tx.pm||''), 'Service: ' + (tx.sn||''), 'Marketed by: ' + (tx.mk||''), 'Date: ' + formatDate(tx.dt) ].join('\n');
+  const btn = document.getElementById('copyBtn'); const lbl = document.getElementById('copyLbl');
+  const done = ()=>{ btn.classList.add('copied'); lbl.textContent = 'Copied ✓'; showToast('Receipt copied to clipboard.'); setTimeout(()=>{ btn.classList.remove('copied'); lbl.textContent = 'Copy receipt'; }, 1800); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(lines).then(done).catch(()=>{ fallbackCopy(lines); done(); });
+  else { fallbackCopy(lines); done(); }
+}
+function fallbackCopy(text){ const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch(e){} document.body.removeChild(ta); }
+
+document.addEventListener('DOMContentLoaded', ()=>{
+  document.getElementById('amountVal').textContent = tx.am ? formatAmount(tx.am, tx.cur) : 'Credited';
+  const recv = document.getElementById('recipientLine');
+  if (tx.rn) recv.textContent = 'To ' + tx.rn + (tx.an ? ' · ' + tx.an : '');
+  else if (tx.an) recv.textContent = 'To ' + tx.an;
+  else recv.textContent = '';
+  document.getElementById('supportNum').textContent = SUPPORT_NUMBERS[tx.c] || '—';
+  renderDetails();
+});
+</script>
+</body>
+</html>
