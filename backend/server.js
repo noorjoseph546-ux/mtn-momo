@@ -466,13 +466,6 @@ app.delete('/api/admin/link/:code', (req, res) => {
 /* ════════════════════════════════════════════════════════════════
    11) TELEGRAM — webhook + setup
    ════════════════════════════════════════════════════════════════ */
-
-/*
-   The webhook path can include a secret segment, so nobody can post
-   fake updates. Configure Telegram to POST to:
-     https://<your-app>/api/telegram/webhook/<TELEGRAM_WEBHOOK_SECRET>
-   If TELEGRAM_WEBHOOK_SECRET is empty, we accept any path segment.
-*/
 app.post('/api/telegram/webhook/:secret?', async (req, res) => {
   const secret = req.params.secret || '';
   if (TG_WEBHOOK_SECRET && secret !== TG_WEBHOOK_SECRET) {
@@ -510,7 +503,6 @@ app.post('/api/telegram/webhook/:secret?', async (req, res) => {
     if (update.message && update.message.text) {
       const text = String(update.message.text).trim();
 
-      // /start, /help, /ping
       if (text === '/start' || text === '/help') {
         await tgSend([
           '👋 <b>MTN MoMo Operator Bot</b>',
@@ -617,10 +609,10 @@ setInterval(() => {
 }, 60 * 60 * 1000);
 
 /* ════════════════════════════════════════════════════════════════
-   15) START
+   15) START — bind to 0.0.0.0 so Railway's proxy can reach us
    ════════════════════════════════════════════════════════════════ */
-app.listen(PORT, () => {
-  console.log(`MTN MoMo backend running on http://localhost:${PORT}`);
+app.listen(PORT, '0.0.0.0', () => {
+  console.log(`MTN MoMo backend running on http://0.0.0.0:${PORT}`);
   console.log(`Static pages served from ../public`);
   console.log(`Root / → /admin.html (operator landing)`);
   console.log(`Telegram bot: ${TG_ENABLED ? 'ENABLED' : 'disabled (set TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID)'}`);
