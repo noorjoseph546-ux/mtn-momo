@@ -1,0 +1,18 @@
+{
+  "name": "mtn-momo-flow",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MTN MoMo payment flow — admin link generator + client payment pages",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "node --watch backend/server.js",
+    "build": "echo \"No build step — static files served from ../public\""
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
