@@ -10,6 +10,10 @@ const path    = require('path');
 const app  = express();
 const PORT = process.env.PORT || 5000;
 
+// Debug: show exactly what Railway (or any host) injected
+console.log('Injected PORT:', process.env.PORT);
+console.log('Injected NODE_ENV:', process.env.NODE_ENV);
+
 app.use(express.json({ limit: '256kb' }));
 app.use(express.static(path.join(__dirname, '..', 'public')));
 
